@@ -1,0 +1,132 @@
+test_defaults_and_fields (test_config.TestConfNeuron.test_defaults_and_fields) ... ok
+test_no_internet (test_config.TestTigerDemon.test_no_internet) ... ok
+test_no_update_when_same_version_or_dev (test_config.TestTigerDemon.test_no_update_when_same_version_or_dev) ... ok
+test_update_available (test_config.TestTigerDemon.test_update_available) ... ok
+test_task_lifecycle_and_filters (test_fnc_pure.TestFncArreraTache.test_task_lifecycle_and_filters) ... ok
+test_basic_operations (test_fnc_pure.TestFncCalculatrice.test_basic_operations) ... ok
+test_complex_operations (test_fnc_pure.TestFncCalculatrice.test_complex_operations) ... ok
+test_pythagore (test_fnc_pure.TestFncCalculatrice.test_pythagore) ... ok
+test_calendar_events (test_fnc_pure.TestFncCalendar.test_calendar_events) ... ok
+test_codehelp_docs_and_git (test_fnc_pure.TestFncCodeHelp.test_codehelp_docs_and_git) ... ok
+test_chrono_and_formatting (test_fnc_pure.TestFncHorloge.test_chrono_and_formatting) ... ok
+test_minuteur (test_fnc_pure.TestFncHorloge.test_minuteur) ... ok
+test_open_soft_and_websites (test_fnc_pure.TestFncOpen.test_open_soft_and_websites) ... ok
+test_search_engines (test_fnc_pure.TestFncRecherche.test_search_engines) ... ok
+test_actu_fetch_and_clear (test_fnc_services.TestFncActu.test_actu_fetch_and_clear) ... ok
+test_project_and_file_operations (test_fnc_services.TestFncArreraWork.test_project_and_file_operations) ... ok
+test_brief_methods (test_fnc_services.TestFncBrief.test_brief_methods) ... ok
+test_download_wrapper (test_fnc_services.TestFncDownload.test_download_wrapper) ... ok
+test_gps_methods (test_fnc_services.TestFncGPSAndMeteo.test_gps_methods) ... ok
+test_meteo_current_and_alerts (test_fnc_services.TestFncGPSAndMeteo.test_meteo_current_and_alerts) ... ok
+test_read_and_thread_state (test_fnc_services.TestFncLecture.test_read_and_thread_state) ... ok
+test_mail_create_correct_reply_and_copy (test_fnc_services.TestFncMail.test_mail_create_correct_reply_and_copy) ... ok
+test_orthographe_correction_and_copy (test_fnc_services.TestFncOrthographe.test_orthographe_correction_and_copy) ... ok
+test_radio_start_and_stop (test_fnc_services.TestFncRadio.test_radio_start_and_stop) ... ok
+test_languages_and_translate (test_fnc_services.TestFncTraduction.test_languages_and_translate) ... ok
+test_addresses (test_gest_user_setting.TestGestUserSetting.test_addresses) ... /Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:183: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpodvw_q2n/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("home_address", [adress, postal_code, town])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:188: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpodvw_q2n/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("work_address", [adress, postal_code, town])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_first_run_and_paths (test_gest_user_setting.TestGestUserSetting.test_first_run_and_paths) ... ok
+test_micro_words_hist_ia_voice (test_gest_user_setting.TestGestUserSetting.test_micro_words_hist_ia_voice) ... /Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:341: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpbg49jgdq/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("soundMicro", "1")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:343: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpbg49jgdq/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("soundMicro", "0")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:363: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpbg49jgdq/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("listWord", listWord)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:378: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpbg49jgdq/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("listWord", listWord)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:393: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpbg49jgdq/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("bootHist",int(v))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:401: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpbg49jgdq/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  b = self.__fileUser.setValeurJson("ia_model",v)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:445: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpbg49jgdq/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("voice_selected", voice)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_soft_site_search_github_folders (test_gest_user_setting.TestGestUserSetting.test_soft_site_search_github_folders) ... /Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:296: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpaalhumco/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("moteurRecherche", moteur)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:305: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpaalhumco/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("tokenGithub", token)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:311: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpaalhumco/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("tokenGithub", "")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:318: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpaalhumco/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("wordFolder", folder)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:321: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpaalhumco/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("wordFolder","")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:330: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpaalhumco/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("videoDownloadFolder", folder)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:333: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpaalhumco/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("videoDownloadFolder", "")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_user_identity_and_genre (test_gest_user_setting.TestGestUserSetting.test_user_identity_and_genre) ... /Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:119: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpzr3cpqfy/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("firstname-user", user)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpzr3cpqfy/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("lastname-user", user)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/baptistep/Documents/ANN/ArreraNeuronNetwork/gestionnaire/gestUserSetting.py:137: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpzr3cpqfy/.config/arrera-assistant/user-config.json' mode='w' encoding='utf-8'>
+  return self.__fileUser.setValeurJson("genre", genre)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_add_save_and_load_hist (test_gestionnaire_core.TestGestHistorique.test_add_save_and_load_hist) ... ok
+test_keyword_loading_and_matching (test_gestionnaire_core.TestGestKeyword.test_keyword_loading_and_matching) ... ok
+test_langue_phrases_and_personnalite (test_gestionnaire_core.TestGestLangue.test_langue_phrases_and_personnalite) ... ok
+test_memory_crud_and_context (test_gestionnaire_core.TestGestMemoire.test_memory_crud_and_context) ... ok
+test_firstMots (test_gestionnaire_core.TestGestSTR.test_firstMots) ... ok
+test_netoyage (test_gestionnaire_core.TestGestSTR.test_netoyage) ... ok
+test_session_turns_and_context (test_gestionnaire_core.TestGestSession.test_session_turns_and_context) ... ok
+test_socket_server_and_client_methods (test_gestionnaire_core.TestGestSocket.test_socket_server_and_client_methods) ... ok
+test_headless_defaults (test_gestionnaire_core.TestHeadlessGuiManager.test_headless_defaults) ... ok
+test_sound_streams_return_bytes_io (test_librairy.TestAudioData.test_sound_streams_return_bytes_io) ... ok
+test_date_methods (test_librairy.TestCArreraDate.test_date_methods) ... ok
+test_read_methods (test_librairy.TestJsonWork.test_read_methods) ... ok
+test_set_dict_on_json_and_reorg (test_librairy.TestJsonWork.test_set_dict_on_json_and_reorg) ... ok
+test_write_and_unset_methods (test_librairy.TestJsonWork.test_write_and_unset_methods) ... /Users/baptistep/Documents/ANN/ArreraNeuronNetwork/tests/test_librairy.py:97: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/dt/mt5b5f_51pj9c4g0c_n1cf680000gn/T/tmpcnsjyxq7/data.json' mode='w' encoding='utf-8'>
+  self.assertTrue(self.jw.setValeurJson("name", "SIX"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_internet_status (test_librairy.TestNetwork.test_internet_status) ... ok
+test_os_detection (test_librairy.TestOS.test_os_detection) ... ok
+test_set_location_and_open_mac (test_librairy.TestOpenSoftware.test_set_location_and_open_mac) ... ok
+test_resource_path_and_tmp_directory (test_librairy.TestResourceLib.test_resource_path_and_tmp_directory) ... ok
+test_load_missing_model_raises (test_librairy_extra.TestArreraIALoad.test_load_missing_model_raises) ... ok
+test_system_instructions_and_load_unload (test_librairy_extra.TestArreraIALoad.test_system_instructions_and_load_unload) ... ok
+test_voice_init_and_getters (test_librairy_extra.TestCArreraVoice.test_voice_init_and_getters) ... ok
+test_catalog_and_hardware_recommendation (test_librairy_extra.TestModelDownloader.test_catalog_and_hardware_recommendation) ... ok
+test_client_lifecycle (test_librairy_extra.TestPArreraClientAndServer.test_client_lifecycle) ... ok
+test_server_message_queue_and_flags (test_librairy_extra.TestPArreraClientAndServer.test_server_message_queue_and_flags) ... ok
+test_brain_stop_boot_shutdown_and_neuron (test_neuron_brain.TestABrain.test_brain_stop_boot_shutdown_and_neuron) ... ok
+test_base_defaults (test_neuron_brain.TestCNeuronBase.test_base_defaults) ... ok
+test_core_neuron_intents (test_neuron_brain.TestCoreNeuron.test_core_neuron_intents) ... ok
+test_route_calculatrice_and_reponse_simple (test_neuron_brain.TestIARouter.test_route_calculatrice_and_reponse_simple) ... ok
+test_interface_neuron_triggers_gui (test_neuron_brain.TestInterfaceAndMarkdownNeurons.test_interface_neuron_triggers_gui) ... ok
+test_markdown_neuron_no_socket_client (test_neuron_brain.TestInterfaceAndMarkdownNeurons.test_markdown_neuron_no_socket_client) ... ok
+test_docx_and_odt_read_write (test_objet.TestArreraDocument.test_docx_and_odt_read_write) ... ok
+test_tableur_crud_and_formulas (test_objet.TestArreraTableur.test_tableur_crud_and_formulas) ... ok
+test_download_modes_and_execution (test_objet.TestCArreraDownload.test_download_modes_and_execution) ... ok
+test_git_operations (test_objet.TestCHGit.test_git_operations) ... ok
+test_doc_searches (test_objet.TestCHsearchDoc.test_doc_searches) ... ok
+
+----------------------------------------------------------------------
+Ran 65 tests in 7.665s
+
+OK
+Erreur lors de la lecture du fichier JSON : 'missing'
+<sys>:0: ResourceWarning: unclosed file <_io.TextIOWrapper name='/dev/null' mode='w' encoding='UTF-8'>
