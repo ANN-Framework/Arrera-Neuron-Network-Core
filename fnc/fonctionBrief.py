@@ -213,6 +213,44 @@ class fncBrief(fncBase):
 
         return th_meteo, th_task, th_actuality
 
+    def format_brief_for_read(self) -> str:
+        sections = []
+
+        meteo_lines = []
+        labels = {"w_home": "Domicile", "w_work": "Travail", "w_locate": "Position actuelle"}
+        for key, info in (self.__data_meteo or {}).items():
+            if info.get("ok"):
+                lieu = labels.get(key, key)
+                meteo_lines.append(
+                    f"{lieu} ({info.get('town', '')}) : {info.get('description', '')}, {info.get('temp', '')}°C")
+        if meteo_lines:
+            sections.append("Météo :\n- " + "\n- ".join(meteo_lines))
+
+        if self.__data_task:
+            today = self.__data_task.get("today", [])
+            all_t = self.__data_task.get("all", [])
+            projet = self.__data_task.get("projet", [])
+            task_lines = []
+            if today:
+                task_lines.append("Aujourd'hui : " + ", ".join(today))
+            if projet:
+                task_lines.append("Projets : " + ", ".join(projet))
+            if all_t:
+                task_lines.append("Autres : " + ", ".join(all_t))
+            if not task_lines:
+                task_lines.append("Aucune tâche en attente.")
+            sections.append("Tâches :\n- " + "\n- ".join(task_lines))
+
+        actu_lines = []
+        for cat, articles in getattr(self, "_fncBrief__data_actu", {}).items():
+            titres = [a.get("titre", "") for a in articles if a.get("titre")]
+            if titres:
+                actu_lines.append(f"{cat} : " + " ; ".join(titres))
+        if actu_lines:
+            sections.append("Actualités :\n- " + "\n- ".join(actu_lines))
+
+        return "\n\n".join(sections)
+
     def get_data_meteo(self):
         return self.__data_meteo
 

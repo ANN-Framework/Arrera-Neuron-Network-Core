@@ -256,10 +256,23 @@ class TestFncBrief(unittest.TestCase):
         mock_fnc.getFNCActu.return_value.getActu.return_value = [{"titre": "Actu 1", "source": "FranceInfo"}]
 
         brief = fncBrief(mock_gest)
-        self.assertTrue(brief.morning_brief())
+        self.assertEqual(brief.format_brief_for_read(), "")
+
+        th_meteo, th_task, th_actu = brief.morning_brief()
+        th_meteo.join(timeout=2)
+        th_task.join(timeout=2)
+        th_actu.join(timeout=2)
+
         self.assertIsInstance(brief.get_data_meteo(), dict)
         self.assertIsInstance(brief.get_data_task(), dict)
         self.assertIsInstance(brief.get_data_actu(), dict)
+
+        formatted = brief.format_brief_for_read()
+        self.assertIn("Météo :", formatted)
+        self.assertIn("Paris", formatted)
+        self.assertIn("Tâches :", formatted)
+        self.assertIn("Actualités :", formatted)
+        self.assertIn("Actu 1 de FranceInfo", formatted)
 
 
 if __name__ == "__main__":
