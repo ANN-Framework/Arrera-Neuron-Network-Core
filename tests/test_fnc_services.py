@@ -91,9 +91,15 @@ class TestFncLecture(unittest.TestCase):
         mock_gest = MagicMock()
         fl = fncLecture(mock_gest)
         self.assertFalse(fl.getStatTheard())
+        self.assertFalse(fl.stop())
         fl.read("Bonjour")
         # Wait briefly for daemon thread to invoke say
         mock_gest.getArrVoice.return_value.say.assert_called
+
+        # When a thread is active, stop() calls stop_say() and returns True
+        with patch.object(fl, "getStatTheard", return_value=True):
+            self.assertTrue(fl.stop())
+            mock_gest.getArrVoice.return_value.stop_say.assert_called_once()
 
 
 class TestFncRadio(unittest.TestCase):

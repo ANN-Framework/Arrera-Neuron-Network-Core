@@ -140,6 +140,11 @@ class TestCArreraVoice(unittest.TestCase):
                 self.assertEqual(voice.get_trigger_status(), 0)
                 voice.stop_listen()
 
+                with patch("librairy.arrera_voice.sd.stop") as mock_sd_stop:
+                    voice.stop_say()
+                    mock_sd_stop.assert_called_once()
+                    self.assertTrue(voice._CArreraVoice__stop_say_flag)
+
 
 if __name__ == "__main__":
     unittest.main()

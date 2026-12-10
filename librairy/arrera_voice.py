@@ -25,6 +25,7 @@ class CArreraVoice:
         self.__resource_lib = resource_lib()
         self.__stop_flag = False
         self.__voice_model_download = True
+        self.__stop_say_flag = False
         self.__trigger_status = 0
         self.__voice_name = "google"
         self.__tts = None
@@ -179,10 +180,12 @@ class CArreraVoice:
                         tts.write_to_fp(fp)
                         fp.seek(0)
 
+                        self.__stop_say_flag = False
+
                         data, samplerate = sf.read(fp, dtype='int16')
                         sd.play(data, samplerate=samplerate)
                         sd.wait()
-                        return True
+                        return not self.__stop_say_flag
                     except Exception as e:
                         print(e)
                         return False
@@ -303,3 +306,10 @@ class CArreraVoice:
         except sr.RequestError as e:
             self.__trigger_status = -2
             return -2
+
+    def stop_say(self):
+        self.__stop_say_flag = True
+        try:
+            sd.stop()
+        except Exception as e:
+            print(e)

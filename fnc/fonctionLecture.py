@@ -11,8 +11,16 @@ class fncLecture(fncBase) :
         self.__thRead = th.Thread(target=self.__arrVoice.say, args=(texte,))
         self.__thRead.start()
 
-    def read(self,texte:str):
+    def read(self, texte: str):
+        if self.getStatTheard():
+            self.stop()
         self.__readText(texte)
+
+    def stop(self):
+        if self.getStatTheard():
+            self.__arrVoice.stop_say()
+            return True
+        return False
 
     def getStatTheard(self):
         if self.__thRead is not None :
