@@ -1,6 +1,6 @@
 # ℹ️ About Arrera Neuron Network (`ann-core`)
 
-![Arrera Neuron Network Banner](https://raw.githubusercontent.com/Arrera-Software/ArreraNeuronNetwork/refs/heads/Version-3/asset/baniere.png)
+![Arrera Neuron Network Banner](./baniere.png)
 
 Logic, neural routing, and voice engine for developing intelligent personal assistants using **Python 3.14 exclusively**.
 
