@@ -98,7 +98,7 @@ Le moteur repose sur une architecture hybride combinant des neurones déterminis
 pip install git+https://github.com/ANN-Framework/Arrera-Neuron-Network-Core.git@version4.0
 
 # Ou installation locale en mode éditable
-git clone https://github.com/ANN-Framework/Arrera-Neuron-Network-Core.git
+git clone -b version4.0 https://github.com/ANN-Framework/Arrera-Neuron-Network-Core.git
 cd Arrera-Neuron-Network-Core
 pip install -e .
 ```
@@ -318,24 +318,44 @@ ArreraNeuronNetwork/
 │                        # interface et markdown (gestion des messages sockets)
 ├── objet/               # Objets métier manipulés par fnc/ (Word/ODT, Excel, yt-dlp, Git, docs)
 ├── src/                 # Point d'entrée console de démonstration (lancé via main.py)
-└── test_file/           # Suites de tests fonctionnels et automatisés
+├── test_file/           # Scripts de tests fonctionnels manuels
+└── tests/               # Tests unitaires automatisés (unittest)
 ```
 
 ---
 
 ## Lancement Console & Tests
 
-Le dépôt inclut un lanceur console prêt à l'emploi ainsi que des scripts de test sans interface graphique :
+Le dépôt inclut un lanceur console prêt à l'emploi ainsi que des tests sans interface graphique. Lancez ces commandes depuis la racine du dépôt, après `pip install -e .` :
 
 ```bash
 # Lancer l'assistant de démonstration en mode console (Headless)
 python main.py
 
-# Tests fonctionnels (sans GUI)
-python test-fnc.py            # Teste les fonctions métier (fnc/)
-python test-user-setting.py   # Teste la lecture/écriture des paramètres utilisateur
-python test-voice.py          # Teste la synthèse et la reconnaissance vocale
+# Tests unitaires automatisés
+python -m unittest discover tests
+
+# Tests fonctionnels manuels (sans GUI)
+python test_file/test-fnc.py            # Teste les fonctions métier (fnc/)
+python test_file/test-user-setting.py   # Teste la lecture/écriture des paramètres utilisateur
+python test_file/test-voice.py          # Teste la synthèse et la reconnaissance vocale
 ```
+
+---
+
+## Licence
+
+Copyright (C) 2023-2026 Baptiste Pauchet
+
+Ce projet est distribué sous licence **GNU AGPL v3 ou ultérieure** (`AGPL-3.0-or-later`). Le texte complet, qui seul fait foi, est dans le fichier [LICENSE](./LICENSE). En résumé :
+
+- Vous pouvez utiliser, modifier et redistribuer ce projet, y compris commercialement.
+- Si vous distribuez une version modifiée ou une application basée sur ce projet, vous devez fournir son code source sous la même licence.
+- Si des utilisateurs interagissent avec votre version modifiée à travers un réseau, vous devez aussi leur proposer son code source.
+
+**Licence commerciale** : pour un usage incompatible avec l'AGPL, une licence séparée peut être demandée à l'auteur.
+
+Les dépendances, les modèles IA et les voix téléchargés depuis leurs dépôts officiels restent soumis à leurs propres licences.
 
 ---
 

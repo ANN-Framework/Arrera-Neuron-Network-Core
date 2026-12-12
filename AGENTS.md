@@ -18,12 +18,12 @@ Ce dépôt contient **`ann-core`**, le moteur logique, neuronal et vocal **100 %
 - **`gestionnaire/`** :
   - `gestion.py` (`gestionnaire`) : Conteneur central d'injection de dépendances (configurations, fonctions `gestFNC`, historique, sockets, mots-clés, langue et gestionnaire GUI).
   - `IGestGui.py` : Interface abstraite définissant toutes les actions graphiques invocables par le moteur.
-  - `HeadlessGuiManager.py` : Implémentation par défaut de `IGestGui` (`has_gui() -> False`) utilisée en mode console/serveur.
-  - `gestIA.py` : Gestion du modèle LLM local (`llama_cpp_python`) et construction dynamique du prompt système (`reload_main_prompt()` adapte les outils `INTERFACE` et `CODEHELP` selon `getGestGUI().has_gui()`).
+  - `HeadlessGuiManager.py` : Implémentation par défaut de `IGestGui` (`is_gui_available() -> False`) utilisée en mode console/serveur.
+  - `gestIA.py` : Gestion du modèle LLM local (`llama_cpp_python`) et construction dynamique du prompt système (les outils de `getGestFNC().get_prompt()`, puis ceux de `getGestGUI().get_prompt()` ; `reload_main_prompt()` le reconstruit après l'injection d'un gestionnaire GUI).
   - `gestFNC.py` : Registre de toutes les classes métier situées dans `fnc/`.
 - **`neuron/`** :
   - `IARouter.py` : Routeur principal qui analyse la requête, interroge l'IA ou les neurones spécialisés (`API`, `service`, `time`, `open`, `search`, `work`, `codehelp`, `chatBots`, `interface`) et génère la réponse finale.
-  - `core_neuron.py` : Exécuteur des actions déclenchées par les marqueurs de l'IA. En mode Headless (`has_gui() == False`), il retourne les données textuelles (météo, actualités, tâches, agenda, etc.) au lieu d'ouvrir une fenêtre.
+  - `core_neuron.py` : Exécuteur des actions déclenchées par les marqueurs de l'IA. En mode Headless (`gestionnaire.has_gui() == False`), il retourne les données textuelles (météo, actualités, tâches, agenda, etc.) au lieu d'ouvrir une fenêtre.
 - **`fnc/` & `objet/`** : Logique métier pure (météo, agenda, tâches, bureautique Word/Tableur, téléchargement `yt_dlp`, traduction, calculatrice, horloge/minuteur, orthographe, CodeHelp).
 - **`librairy/resource_lib.py`** : Résolution des fichiers internes du package (`config/listFete.json`, `instruction_ia/`, `language/`, `keyword/`) relativement à la racine de `ann-core`, même lorsque `ann-core` est importé depuis un projet externe comme `ann-tkinter`.
 - **`src/opale.py` & `main.py`** : Lanceur de l'assistant Opale en mode console (Headless).
@@ -36,7 +36,7 @@ Ce dépôt contient **`ann-core`**, le moteur logique, neuronal et vocal **100 %
 Lorsqu'un frontend graphique l'utilise :
 1. Le frontend installe `ann-core` (ex. `pip install -e ../ArreraNeuronNetwork`).
 2. Le frontend instancie `ABrain(config)` ou `gestionnaire(config)`.
-3. Le frontend crée sa propre classe héritant de `IGestGui` (avec `has_gui() -> True`) et l'injecte via `gest.set_gui_manager(mon_gui_manager)`, ce qui met à jour le gestionnaire GUI et recharge automatiquement le prompt IA.
+3. Le frontend crée sa propre classe héritant de `IGestGui` (avec `is_gui_available() -> True`) et l'injecte via `gest.set_gui_manager(mon_gui_manager)`, ce qui met à jour le gestionnaire GUI et recharge automatiquement le prompt IA.
 
 ---
 
@@ -46,8 +46,12 @@ Lorsqu'un frontend graphique l'utilise :
   ```bash
   python main.py
   ```
-- **Tests fonctionnels (sans interface graphique)** :
-  - `python test-fnc.py` : Teste les fonctions métier (`fnc/`).
-  - `python test-user-setting.py` : Teste la lecture/écriture des paramètres utilisateur.
-  - `python test-voice.py` : Teste la synthèse et la reconnaissance vocale.
+- **Tests unitaires automatisés** :
+  ```bash
+  python -m unittest discover tests
+  ```
+- **Tests fonctionnels manuels (sans interface graphique)** :
+  - `python test_file/test-fnc.py` : Teste les fonctions métier (`fnc/`).
+  - `python test_file/test-user-setting.py` : Teste la lecture/écriture des paramètres utilisateur.
+  - `python test_file/test-voice.py` : Teste la synthèse et la reconnaissance vocale.
 - **Zéro `asset/`** : `ann-core` ne contient aucun dossier `asset/` ni fichier multimédia statique. Les sons système (bip horloge, son micro) sont synthétisés directement en mémoire via des flux base64 (`librairy/audio_data.py`). Tous les assets graphiques et icônes appartiennent exclusivement au dépôt frontend (`ann-tkinter`).
